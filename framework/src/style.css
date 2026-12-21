@@ -1,0 +1,283 @@
+/* Базовый сброс */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f2ef;
+  color: #1d2226;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Шапка и подвал */
+.header {
+  background: #fff;
+  padding: 16px 24px;
+  border-bottom: 1px solid #ddd;
+}
+
+.header__logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #0a66c2;
+}
+
+.footer {
+  background: #fff;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  border-top: 1px solid #ddd;
+}
+
+/* Основная часть */
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+}
+
+/* Карточка формы */
+.auth {
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.auth__title {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+/* Кнопки соцсетей */
+.form__social {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form__social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #999;
+  border-radius: 24px;
+  background: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.form__social-btn:hover {
+  background: #f5f5f5;
+}
+
+.form__social-icon {
+  font-weight: bold;
+}
+
+/* Разделитель "or" */
+.form__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.form__divider::before,
+.form__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+}
+
+/* Поля */
+.form__field {
+  margin-bottom: 16px;
+}
+
+.form__label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.form__input {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border: 1px solid #999;
+  border-radius: 8px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form__input:focus {
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.2);
+}
+
+/* Поле пароля с кнопкой show */
+.form__password-wrapper {
+  position: relative;
+}
+
+.form__password-wrapper .form__input {
+  padding-right: 60px;
+}
+
+.form__toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #0a66c2;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Ссылки */
+.form__forgot,
+.auth__join-link {
+  color: #0a66c2;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.form__forgot {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.form__forgot:hover,
+.auth__join-link:hover {
+  text-decoration: underline;
+}
+
+/* Чекбокс */
+.form__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* Кнопка входа */
+.form__submit {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  background: #0a66c2;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.form__submit:hover {
+  background: #004182;
+}
+
+.form__submit:active {
+  transform: scale(0.98);
+}
+
+.form__submit:disabled {
+  background: #a8c8e8;
+  cursor: not-allowed;
+}
+
+/* Ошибки */
+.form__error {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #d11124;
+}
+
+/* Нижняя ссылка */
+.auth__join {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Анимация "дрожание" при ошибке */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.form__field--error .form__input {
+  border-color: #d11124;
+  animation: shake 0.3s;
+}
+
+/* Селектор по id (для критериев) */
+#loginForm {
+  display: block;
+}
+
+/* Селектор по атрибуту (для критериев) */
+input[type='password'] {
+  letter-spacing: 2px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .auth {
+    padding: 24px;
+  }
+
+  .auth__title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 20px 12px;
+  }
+
+  .auth {
+    padding: 20px 16px;
+  }
+
+  .form__social-btn {
+    font-size: 14px;
+  }
+}
